@@ -171,6 +171,10 @@ TABLES="$(mysql -Nse "SELECT COUNT(*) FROM information_schema.tables WHERE table
 if [ "$TABLES" != 1 ]; then
   (cd "$LIME_WEB" && php lime-createBase.php --config_path "$LIME_ETC/lime-server.conf" --curve C25519)
 fi
+# Opcache keeps old PHP files after an in-place upgrade: restart active php-fpm.
+for svc in php8.5-fpm php8.4-fpm php8.3-fpm php-fpm; do
+  if systemctl is-active --quiet "$svc"; then systemctl restart "$svc"; break; fi
+done
 if ! check_lime; then
   echo "LIME smoke check failed (expected HTTP 401 Digest)" >&2
   exit 1
