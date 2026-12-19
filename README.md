@@ -65,5 +65,6 @@ instructions.
 
 ## License
 
-AGPL-3.0-or-later, inherited from Belledonne `lime-server`. Keep the original
-copyright headers in `src/*.php`.
+- `src/*.php` — AGPL-3.0-or-later, inherited from Belledonne `lime-server`;
+  keep the original copyright headers.
+- Wrapper scripts and docs in this repository — Apache-2.0 (root `LICENSE`).

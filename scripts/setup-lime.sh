@@ -5,7 +5,7 @@
 # Installs xmobile-lime (pinned patched lime-server 1.3: catalog hooks + generic
 # federation), MySQL DB `lime`, nginx HTTPS endpoint, digest auth via
 # xmobile_sip.accounts and 2-day log rotation.
-# Source repo: https://github.com/xrpchange/xmobile-lime (mirror tarball on
+# Source repo: https://github.com/solplatform/xmobile-lime (mirror tarball on
 # download.xdexboard.com/flexisip/xmobile-lime.tar.gz).
 set -euo pipefail
 DOMAIN="${1:?usage: setup-lime.sh <domain> <flexisip-password>}"
@@ -42,7 +42,7 @@ ARCH=/tmp/xmobile-lime.tar.gz
 curl -4 -fsSL --connect-timeout 20 --max-time 120 -o "$ARCH" \
   "https://download.xdexboard.com/flexisip/xmobile-lime.tar.gz" \
   || curl -4 -fsSL --connect-timeout 20 --max-time 300 -o "$ARCH" \
-     "https://github.com/xrpchange/xmobile-lime/archive/refs/heads/main.tar.gz"
+     "https://github.com/solplatform/xmobile-lime/archive/refs/heads/main.tar.gz"
 rm -rf /tmp/lime-src && mkdir -p /tmp/lime-src
 tar -xzf "$ARCH" -C /tmp/lime-src --strip-components=1
 SRC=/tmp/lime-src/src; [ -f "$SRC/lime-server.php" ] || SRC=/tmp/lime-src
