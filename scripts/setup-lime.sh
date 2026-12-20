@@ -25,7 +25,7 @@ check_lime() {
     "https://${DOMAIN}/lime-server/lime-server.php" || true)"
   [ "$code" = 401 ]
 }
-if check_lime; then echo "LIME already installed for ${DOMAIN}"; exit 0; fi
+if check_lime; then echo "LIME already installed for ${DOMAIN}; redeploying pinned xmobile-lime (update)"; fi
 apt-get update -qq
 if ! php -m 2>/dev/null | grep -qi pdo_mysql; then
   apt-get install -y -qq php-mysql || apt-get install -y -qq "php$(php -r 'echo PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION;' 2>/dev/null)-mysql"
