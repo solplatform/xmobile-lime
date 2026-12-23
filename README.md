@@ -22,26 +22,26 @@ SolSIP servers.
 
 ## Install
 
-On a SolSIP server (generates `/etc/xmobile-lime/lime-server.conf`, MySQL
-`lime`, nginx HTTPS endpoint, CA bundle and log rotation):
+Deploy the patched sources straight from this repository:
 
 ```bash
-curl -fsSL https://download.xdexboard.com/flexisip/setup-lime.sh \
-  | sudo bash -s -- <domain> <flexisip-password>
-```
-
-The installer downloads this repository (tarball mirror
-`https://download.xdexboard.com/flexisip/xmobile-lime.tar.gz`) and verifies
-that the catalog hooks are present. Re-running upgrades stock PHP files and
-keeps a backup in `/var/backups/xmobile-lime-*`.
-
-Manual copy (existing install):
-
-```bash
-sudo cp -a src/*.php /var/www/xmobile-lime/
+curl -fsSL -o /tmp/lime.tgz https://github.com/solplatform/xmobile-lime/archive/refs/heads/main.tar.gz
+rm -rf /tmp/lime-src && mkdir -p /tmp/lime-src
+tar -xzf /tmp/lime.tgz -C /tmp/lime-src --strip-components=1
+sudo mkdir -p /var/www/xmobile-lime/lime-server
+sudo cp -a /tmp/lime-src/src/. /var/www/xmobile-lime/
+sudo ln -sfn ../lime-server.php /var/www/xmobile-lime/lime-server/lime-server.php
 sudo chown -R www-data:www-data /var/www/xmobile-lime
+grep -q lime_catalog_outbound_credentials /var/www/xmobile-lime/lime.php
+grep -q lime_catalog_inbound_hash /var/www/xmobile-lime/authenticated_lime.php
 sudo systemctl restart php8.5-fpm   # or the active php*-fpm service
 ```
+
+Server-side config (`/etc/xmobile-lime/lime-server.conf`), MySQL `lime`, nginx
+HTTPS vhost, CA bundle and 2-day log rotation are described step by step in
+the SolAgent RAG instructions
+`sol-agent-server/domains/flexisip/quickstart/09-1a…09-1o*.md`;
+conference at `09-1-chat.md`.
 
 ## Verify
 
@@ -67,4 +67,4 @@ instructions.
 
 - `src/*.php` — AGPL-3.0-or-later, inherited from Belledonne `lime-server`;
   keep the original copyright headers.
-- Wrapper scripts and docs in this repository — Apache-2.0 (root `LICENSE`).
+- Docs in this repository — Apache-2.0 (root `LICENSE`).
